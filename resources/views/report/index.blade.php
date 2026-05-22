@@ -18,7 +18,7 @@
             @if ($canFilter)
                 <div>
                     <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Colaborador</label>
-                    <select name="user_id" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-600 dark:text-white">
+                    <select name="user_id" x-data x-init="$(function() { $($el).select2({width: '100%'}); })" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-600 dark:text-white">
                         <option value="">Todos</option>
                         @foreach ($collaborators as $collaborator)
                             <option value="{{ $collaborator['id'] }}" @selected(($filters['user_id'] ?? null) == $collaborator['id'])>
@@ -29,7 +29,7 @@
                 </div>
                 <div>
                     <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Departamentos</label>
-                    <select name="department_ids[]" multiple class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-600 dark:text-white">
+                    <select name="department_ids[]" multiple x-data x-init="$(function() { $($el).select2({width: '100%'}); })" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-800 dark:border-gray-600 dark:text-white">
                         @foreach ($departments as $department)
                             <option value="{{ $department['id'] }}" @selected(in_array($department['id'], $filters['department_ids'] ?? []))>
                                 {{ $department['name'] }}

@@ -10,22 +10,19 @@ O sistema acompanha o arquivo `.env.example`, você deve cloná-lo para `.env`:
 cp .env.example .env
 ```
 
-Abra o arquivo `.env` e **ative o bloco de Conexão Local do MySQL**, já que a nossa stack Docker possui apenas a camada Web (Nginx) e Aplicação (PHP-FPM). O seu banco de dados deve rodar no host (Windows) na porta 3307.
-
-O bloco do Banco deve ficar assim:
+Abra o arquivo `.env` e **certifique-se que o bloco de Conexão Docker está ativo**. Diferente do servidor embutido, nossa infraestrutura agora possui o banco de dados MySQL (`db`), a aplicação (`app`) e o servidor (`web`) rodando nativamente:
 
 ```env
 # ==========================================
-# 💻 CONEXÃO LOCAL (MAMP/XAMPP/MANUAL)
+# 🐳 CONEXÃO DOCKER (MySQL no Container)
 # ==========================================
 DB_CONNECTION=mysql
-DB_HOST=host.docker.internal
-DB_PORT=3307
+DB_HOST=db
+DB_PORT=3306
 DB_DATABASE=sistema_ponto_home
 DB_USERNAME=root
-DB_PASSWORD=
+DB_PASSWORD=root
 ```
-*(Atenção: `host.docker.internal` permite que o container do Docker acesse a porta 3307 do seu Windows).*
 
 ## 2) Subir containers
 
@@ -57,6 +54,7 @@ npm run build
 ## 4) Acessos e Performance
 
 - **App Docker (Nginx):** `http://localhost`
+- **Banco de Dados:** A porta `3306` do container `db` está mapeada. Você pode acessá-la externamente usando o usuário `root` e a senha `root`.
 - O container de PHP (`app`) já foi construído com otimizações nativas de **OPcache** e **realpath_cache** voltadas para alto rendimento no Docker Desktop com Windows, mitigando os gargalos de velocidade de leitura e gravação no disco.
 
 ## 5) Logs

@@ -1,71 +1,72 @@
-# 📘 Como Executar com Docker (Laravel Sail)
+# 📘 Como Executar com Docker (Nginx + PHP-FPM)
 
-Siga estas instruções para rodar o **Sistema Ponto Home** utilizando a stack Docker oficial do ecossistema (Laravel Sail).
+Siga estas instruções para rodar o **Sistema Ponto Home** utilizando a infraestrutura Docker de alta performance (Nginx e PHP-FPM) customizada.
 
 ## 1) Preparar ambiente
 
-O sistema acompanha o arquivo `.env` configurado, porém você pode cloná-lo:
+O sistema acompanha o arquivo `.env.example`, você deve cloná-lo para `.env`:
 
 ```bash
 cp .env.example .env
 ```
 
-Abra o arquivo `.env` e **ative o bloco de Conexão Docker**, comentando as variáveis de conexão Local. O bloco Docker deve ficar desta forma:
+Abra o arquivo `.env` e **ative o bloco de Conexão Local do MySQL**, já que a nossa stack Docker possui apenas a camada Web (Nginx) e Aplicação (PHP-FPM). O seu banco de dados deve rodar no host (Windows) na porta 3307.
+
+O bloco do Banco deve ficar assim:
 
 ```env
 # ==========================================
-# 🐳 CONEXÃO DOCKER (SAIL)
+# 💻 CONEXÃO LOCAL (MAMP/XAMPP/MANUAL)
 # ==========================================
 DB_CONNECTION=mysql
-DB_HOST=mysql
-DB_PORT=3306
+DB_HOST=host.docker.internal
+DB_PORT=3307
 DB_DATABASE=sistema_ponto_home
-DB_USERNAME=sail
-DB_PASSWORD=password
+DB_USERNAME=root
+DB_PASSWORD=
 ```
+*(Atenção: `host.docker.internal` permite que o container do Docker acesse a porta 3307 do seu Windows).*
 
 ## 2) Subir containers
 
-Inicie os containers em segundo plano executando o build. O Sail já possui as imagens de PHP 8.3 e MySQL 8 integradas:
+Inicie os containers em segundo plano executando o build da imagem customizada do FPM e do Nginx:
 
 ```bash
-./vendor/bin/sail up -d --build
+docker compose up -d --build
 ```
-
-*(No Windows, você pode rodar através do WSL2)*
 
 ## 3) Inicialização e Migrations
 
-Com os containers em execução, instale as dependências e gere as tabelas rodando os comandos através do contêiner (`sail`):
+Com os containers em execução, instale as dependências e gere as tabelas acessando o container do `app` (PHP-FPM):
 
 ```bash
 # Dependências do backend
-./vendor/bin/sail composer install
+docker compose exec app composer install
 
 # Gerar chave
-./vendor/bin/sail artisan key:generate
+docker compose exec app php artisan key:generate
 
 # Migrations e popular banco
-./vendor/bin/sail artisan migrate:fresh --seed
+docker compose exec app php artisan migrate:fresh --seed
 
 # Instalar dependências de frontend e efetuar o build
-./vendor/bin/sail npm install
-./vendor/bin/sail npm run build
+npm install
+npm run build
 ```
 
-*(Opcional: você pode rodar `./vendor/bin/sail npm run dev` em outra aba se quiser hot-reload).*
+## 4) Acessos e Performance
 
-## 4) Acessos
-
-- **App Docker:** `http://localhost`
-- **Banco de Dados Externo:** Você pode conectar seu DBeaver/HeidiSQL usando a porta `3306` (ou a porta exposta mapeada no docker-compose), no host `127.0.0.1`, usuário `sail`, senha `password`.
+- **App Docker (Nginx):** `http://localhost`
+- O container de PHP (`app`) já foi construído com otimizações nativas de **OPcache** e **realpath_cache** voltadas para alto rendimento no Docker Desktop com Windows, mitigando os gargalos de velocidade de leitura e gravação no disco.
 
 ## 5) Logs
 
-Para monitorar em tempo real os acessos e possíveis erros do PHP ou do banco de dados:
+Para monitorar em tempo real os acessos do Nginx ou possíveis erros do PHP-FPM:
 
 ```bash
-./vendor/bin/sail logs -f
-```
+# Ver todos os logs
+docker compose logs -f
 
-> ⚠️ Estes são comandos básicos do Laravel Sail. O Sail é essencialmente uma interface por cima do `docker compose`, portanto os mesmos atalhos e lógicas se aplicam se você utilizar os comandos nativos do Docker.
+# Ver apenas logs do PHP-FPM
+docker compose logs -f app
+```

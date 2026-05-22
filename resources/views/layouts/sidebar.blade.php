@@ -22,5 +22,9 @@
                 Equipe hoje
             </a>
         @endcan
+        <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg {{ request()->routeIs('profile.*') ? 'bg-primary-50 text-primary-700 dark:bg-gray-800 dark:text-primary-400' : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800' }}">
+            <x-lucide-user class="w-5 h-5" />
+            Meu Perfil
+        </a>
     </nav>
 </aside>

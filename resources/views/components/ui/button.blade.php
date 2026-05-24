@@ -2,6 +2,7 @@
     'variant' => 'primary',
     'size' => 'md',
     'type' => 'button',
+    'disabled' => false,
 ])
 
 @php
@@ -21,6 +22,10 @@
     };
 @endphp
 
-<button type="{{ $type }}" {{ $attributes->merge(['class' => "inline-flex items-center justify-center gap-2 font-medium rounded-lg focus:ring-4 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed {$classes} {$sizes}"]) }}>
+<button
+    type="{{ $type }}"
+    @disabled($disabled)
+    {{ $attributes->merge(['class' => "inline-flex items-center justify-center gap-2 font-medium rounded-lg focus:ring-4 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none {$classes} {$sizes}"]) }}
+>
     {{ $slot }}
 </button>

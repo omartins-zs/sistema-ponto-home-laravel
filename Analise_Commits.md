@@ -386,6 +386,18 @@ Complexa
 
 ---
 
+### Arquivo
+resources/views/point/dashboard.blade.php
+
+**Análise:**  
+Implementação do Modal de "Funcionários Online" com Alpine.js e sincronização com o card lateral, adaptando o componente modal do Laravel Breeze para refletir a antiga funcionalidade do CodeIgniter.
+
+**Classificação:**  
+Média
+
+**Commit sugerido:**  
+:sparkles: feat: adicionando modal de funcionarios online no dashboard
+
 ## Consolidação Final
 
 ### Lista final de commits sugeridos
@@ -418,10 +430,11 @@ Complexa
 25. :sparkles: feat: desenvolvendo gerador fake realista de espelhos de ponto
 26. :recycle: refactor: orquestrando classes seeders
 27. :zap: perf: otimizando relogio com javascript reativo
+28. :sparkles: feat: adicionando modal de funcionarios online no dashboard
 ```
 
 ### Quantidade total de commits
 
 ```text
-Total de commits sugeridos: 27
+Total de commits sugeridos: 28
 ```
